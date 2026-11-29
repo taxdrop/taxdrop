@@ -39,4 +39,16 @@
         });
     });
   });
+  // Convite "Ficou com dúvida?" (páginas de edição, v6.1): o botão abre o e-mail de quem lê, para contato@, com o assunto
+  // da edição e o texto digitado. O site não envia nem guarda nada; sem JS, o link abre o e-mail só com o assunto.
+  document.querySelectorAll('[data-duvida]').forEach(function (caixa) {
+    var campo = caixa.querySelector('textarea');
+    var botao = caixa.querySelector('[data-enviar]');
+    if (!campo || !botao) return;
+    botao.addEventListener('click', function () {
+      botao.href = 'mailto:' + botao.getAttribute('data-para') +
+        '?subject=' + encodeURIComponent(botao.getAttribute('data-assunto')) +
+        (campo.value.trim() ? '&body=' + encodeURIComponent(campo.value.replace(/\r?\n/g, '\r\n')) : '');
+    });
+  });
 })();

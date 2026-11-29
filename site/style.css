@@ -1,10 +1,12 @@
-/* TaxDrop — site (v4.8, 28/10/2026; herói na edição 1 v4.2 e "Na fonte" discreto, decisão 4.21; Card 5 v11; pílulas na letra do corpo, 4.20). Tokens do Card 5; leitura em primeiro lugar. Base: v3 aprovada em 14/10. */
+/* TaxDrop — site (v5.1, 16/11/2026; primeira republicação: herói e páginas das edições 1 e 2, em cartões, decisão 4.24; Card 5 v14.2. Antes: v4.8, 4.21; pílulas na letra do corpo, 4.20). Tokens do Card 5; leitura em primeiro lugar. Base: v3 aprovada em 14/10. */
 
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-style: normal; font-display: swap; src: url("/fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); }
 @font-face { font-family: "Geist"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/geist-sans-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Geist"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/geist-sans-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Geist"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/geist-sans-latin-600-normal.woff2") format("woff2"); }
+/* º e ª: o desenho da Geist é igual ao "o" e ao "a" comuns ("1º" se lê "1o"); só esses dois caracteres saem na letra do sistema do leitor. Nenhuma fonte nova. */
+@font-face { font-family: "TD Ordinal"; src: local("Segoe UI"), local("Helvetica Neue"), local("Helvetica"), local("Arial"), local("Roboto"), local("DejaVu Sans"), local("Liberation Sans"); unicode-range: U+00AA, U+00BA; }
 @font-face { font-family: "Geist Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); }
 
 :root {
@@ -20,9 +22,13 @@
   --alerta: #ff5a3c;
   --alerta-tinta: #b8321a;
   --pontos: rgba(25, 227, 168, .35);
+  --lei-suave: #e8edfc;
+  --lei-tinta: #2f48b5;
+  --erro-fundo: #faf1ef;
+  --email-fundo: #f2f3f0;
 
-  --f-titulo: "Bricolage Grotesque", system-ui, sans-serif;
-  --f-corpo: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-titulo: "TD Ordinal", "Bricolage Grotesque", system-ui, sans-serif;
+  --f-corpo: "TD Ordinal", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --f-email: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
@@ -42,6 +48,10 @@
     --selo-suave: #16382e;
     --alerta-tinta: #ff8a6b;
     --pontos: rgba(25, 227, 168, .22);
+    --lei-suave: #1c2547;
+    --lei-tinta: #a9b8ff;
+    --erro-fundo: #2a1a17;
+    --email-fundo: #0a0d11;
   }
 }
 
@@ -151,7 +161,26 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: -0.
 .remetente img { width: 34px; height: 34px; padding: 6px; background: var(--tinta); border-radius: 50%; }
 .remetente b { display: block; font-size: .9rem; color: var(--tinta); }
 .remetente small { display: block; font-size: .78rem; color: var(--tinta-suave); }
-.email { padding: 16px 18px 20px; font-size: .9rem; line-height: 1.55; color: var(--tinta); }
+.email { padding: 16px 14px 20px; font-size: .9rem; line-height: 1.55; color: var(--tinta); }
+.email.em-cartoes { background: var(--email-fundo); }
+.email .cartao-m { background: var(--papel-alto); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 12px 4px; margin: 0 0 10px; }
+.email .cartao-m h3 { font-size: .98rem; line-height: 1.2; letter-spacing: -0.01em; margin: 8px 0 6px; }
+.email .cartao-m p { margin-bottom: .6em; }
+.email .cartao-m ol { margin: 6px 0 .6em; padding-left: 1.2em; }
+.email .cartao-m li { margin-bottom: .35em; }
+.email .cartao-m li::marker { color: var(--selo-tinta); font-weight: 600; }
+.email .cartao-m.erro { background: var(--erro-fundo); border-left: 3px solid var(--alerta-tinta); }
+.email .cartao-m.erro .pil { color: var(--alerta-tinta); background: transparent; border: 1px solid var(--alerta-tinta); padding: 3px 7px; }
+.email .cartao-m.levar { background: var(--selo-suave); border: 0; border-left: 3px solid var(--selo); padding: 10px 12px 2px; }
+.email .pil.pil-lei { color: var(--lei-tinta); background: var(--lei-suave); }
+.email table { width: 100%; border-collapse: collapse; font-size: .78rem; margin: 4px 0 8px; }
+.email th, .email td { text-align: left; padding: 4px 4px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.email th { font-weight: 600; }
+.email td:not(:first-child) { white-space: nowrap; }
+.email th:last-child { min-width: 5.5em; }
+.cartoes table td:not(:first-child) { white-space: nowrap; }
+.palco-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ler-inteira { position: relative; font-size: .95rem; font-weight: 600; }
 .email .barra-ed { font: 500 .66rem var(--f-mono); color: var(--tinta-suave); letter-spacing: .02em; margin-bottom: 8px; }
 .email h2 { font-size: 1.32rem; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 12px; }
 .email p { margin-bottom: .7em; }
@@ -165,7 +194,7 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: -0.
 .email .ficha ol { margin: 6px 0 .5em; padding-left: 1.2em; }
 .email .ficha li { margin-bottom: .35em; }
 .email .ficha li::marker { color: var(--selo-tinta); font-weight: 600; }
-.email .pil { display: inline-block; font: 600 12px/1 var(--f-email); letter-spacing: .08em; text-transform: uppercase; color: var(--selo-tinta); background: var(--selo-suave); padding: 2px 7px; border-radius: 4px; }
+.email .pil { display: inline-block; font: 600 12px/1 var(--f-email); letter-spacing: .08em; text-transform: uppercase; color: var(--selo-tinta); background: var(--selo-suave); padding: 4px 8px; border-radius: 999px; }
 .email .ficha-erro { border: 1px solid var(--linha); border-left: 3px solid var(--alerta); border-radius: 8px; padding: 10px 12px 4px; }
 .email .ficha-erro .pil { color: var(--alerta-tinta); background: transparent; padding-left: 0; }
 .email .na-fonte { font-size: .78rem; font-weight: 400; line-height: 1.45; color: var(--tinta-suave); }
@@ -279,6 +308,34 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: -0.
 .assinatura a { font-weight: 400; font-size: .95rem; }
 .nav-edicoes { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--linha); }
 
+/* página de edição em cartões (decisão 4.24; Card 5 v14.2, "E-mail da edição em cartões") */
+.edicao.cartoes { background: var(--email-fundo); }
+.cartoes .cartao { background: var(--papel-alto); border: 1px solid var(--linha); border-radius: var(--r-m); padding: 20px 22px 8px; margin: 0 0 16px; }
+.cartoes .cartao h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.015em; margin: 10px 0 .5em; }
+.cartoes .cartao h2.titulo-fim { font-size: 1.1rem; margin-top: 0; }
+.cartoes .cartao-notas h2.titulo-fim { font-size: 1rem; color: var(--tinta-suave); }
+.cartoes .pil { display: inline-block; font: 600 12px/1 var(--f-corpo); letter-spacing: .08em; text-transform: uppercase; color: var(--selo-tinta); background: var(--selo-suave); padding: 4px 8px; border-radius: 999px; }
+.cartoes .pil.pil-lei { color: var(--lei-tinta); background: var(--lei-suave); }
+.cartoes .pil.pil-erro { color: var(--alerta-tinta); background: transparent; border: 1px solid var(--alerta-tinta); padding: 3px 7px; }
+.cartoes .cartao-erro { background: var(--erro-fundo); border-left: 4px solid var(--alerta-tinta); }
+.cartoes .cartao-levar { background: var(--selo-suave); border: 0; border-left: 4px solid var(--selo); font-size: 1.05rem; padding-top: 16px; }
+.cartoes .tabela { margin: 6px 0 1em; }
+.cartoes table td:not(:first-child), .cartoes table th:not(:first-child) { font-family: var(--f-mono); font-weight: 500; font-size: .88rem; }
+.cartoes table th:not(:first-child) { font-family: var(--f-corpo); font-weight: 600; font-size: .85rem; }
+.cartoes .na-fonte { font-size: .9rem; font-weight: 400; color: var(--tinta-suave); margin-top: -.2em; }
+.cartoes .na-fonte a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; }
+.cartoes .links-ficha { list-style: none; padding: 0; margin: 0 0 1em; font-size: .95rem; }
+.cartoes .links-ficha li { margin: 0 0 .5em; }
+.cartoes .links-ficha a { font-weight: 600; }
+.cartoes .botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.cartoes .botao-ed { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; background: var(--selo-suave); color: var(--selo-tinta); font-weight: 600; font-size: .95rem; text-decoration: none; line-height: 1.2; }
+.cartoes .botao-ed:hover { filter: brightness(.97); }
+.cartoes .notas { margin-top: .4em; }
+.cartoes .legal-edicao { border-top: 0; margin-top: 24px; padding-top: 0; }
+.edicao h1 + .cartao { margin-top: 8px; }
+.cartoes .abertura-img { margin: 0 0 16px; }
+.cartoes .abertura-img img { border-radius: var(--r-m); border: 1px solid var(--linha); }
+
 /* arquivo de edições publicadas (Card 16, 4.2) */
 .arquivo { list-style: none; margin: 40px 0 0; padding: 0; }
 .arquivo li { display: grid; grid-template-columns: 10em 1fr; gap: 16px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--linha); }
@@ -307,4 +364,60 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: -0.
   .celular { border-radius: 32px; padding: 10px; }
   .tela { border-radius: 24px; }
   .final { padding: 72px 0 80px; }
+  .cartoes .cartao { padding: 16px 16px 6px; }
+  .cartoes table { font-size: .85rem; }
+  .cartoes th, .cartoes td { padding: 8px 6px; }
 }
+
+/* v5.2: frase de abertura do cartão (4.30) e tabela de texto corrido */
+.cartoes .cartao .abre { font-weight: 600; color: var(--tinta-suave); margin-top: -.2em; }
+.email .cartao-m .abre { font-weight: 600; color: var(--tinta-suave); margin-top: -.2em; }
+.cartoes .tabela.corrido td, .email table.corrido td { white-space: normal; }
+.cartoes .tabela.corrido td:not(:first-child) { font-family: var(--f-corpo); font-weight: 400; font-size: .95rem; }
+
+/* ===== v6.0 (28/11/2026; pedido 91) ===== */
+/* 4.51: links na letra do corpo; seta fora do sublinhado (inline-block não herda o sublinhado do link);
+   no giro, o nome da fonte depois do link, em cinza, na grafia normal. */
+.lk { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+a:has(> .lk) { text-decoration: none; }
+.seta { display: inline-block; text-decoration: none; margin-left: .3em; }
+a > .seta:first-child { margin: 0 .3em 0 0; }
+.fonte { color: var(--tinta-suave); font-weight: 400; }
+.nw { white-space: nowrap; }
+.cartoes .links-ficha a, .email .links-ficha a { font-weight: 400; color: var(--selo-tinta); }
+.cartoes .na-fonte a .lk { text-decoration-thickness: 1px; }
+.nav-edicoes a, .ler-inteira { text-decoration: none; }
+/* forma em matérias (4.42): intertítulo, caixa, pílula no meio da matéria, Pra levar dentro, filete do giro */
+.cartoes .cartao h3 { font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.01em; margin: 1.3em 0 .45em; }
+.cartoes .caixa { background: var(--papel-baixo); border: 1px solid var(--linha); border-radius: var(--r-m); padding: 14px 16px 2px; margin: 0 0 1.1em; }
+.cartoes .caixa .caixa-titulo { margin-bottom: .3em; }
+.cartoes .pil-linha { margin: 1.5em 0 .5em; }
+.cartoes .levar-dentro { background: var(--selo-suave); border-left: 4px solid var(--selo); border-radius: var(--r-m); padding: 14px 16px 2px; margin: 1.2em 0 1em; font-size: 1.02rem; }
+.cartoes hr.filete { border: 0; border-top: 1px dotted var(--tinta-suave); opacity: .5; margin: 20px 0 14px; }
+.cartoes .e-mais { margin-bottom: .4em; }
+.cartoes ul.voce-le, .email ul.voce-le { margin: 0 0 .9em; padding-left: 1.2em; }
+.cartoes ul.voce-le li, .email ul.voce-le li { margin-bottom: .25em; }
+.email .caixa { background: var(--papel-baixo); border: 1px solid var(--linha); border-radius: 8px; padding: 8px 10px 2px; margin: 0 0 .6em; }
+.email .caixa .caixa-titulo { margin-bottom: .2em; }
+.email .caixa a { color: var(--selo-tinta); }
+.cartoes .notas a { overflow-wrap: anywhere; }
+
+/* ===== v6.1 (28/11/2026; pedidos 91 e 106): páginas do site das edições 1 e 2 ===== */
+/* Links do texto na cor do texto, em todas as páginas de edição (escolha (c) de Clodomir, 28/11, 22h34: "em todos, de forma que não canse
+   a vista"): sem negrito, sublinhado fino e mais claro que a letra; no toque, o sublinhado firma. A seta fica fora do sublinhado (4.51). */
+.edicao.cartoes .cartao a:not(.botao-ed):not(.volta), .edicao.cartoes .links-ficha a { color: var(--tinta); font-weight: 400; }
+.edicao.cartoes .cartao a .lk, .edicao.cartoes .cartao a:not(:has(.lk)):not(.botao-ed):not(.volta) {
+  text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+  text-decoration-color: color-mix(in srgb, var(--tinta) 35%, transparent); }
+.edicao.cartoes .cartao a:hover .lk, .edicao.cartoes .cartao a:not(:has(.lk)):not(.botao-ed):not(.volta):hover {
+  text-decoration-color: currentColor; }
+.edicao.cartoes .cartao a .seta { color: var(--tinta-suave); }
+.edicao.cartoes sup a { color: var(--tinta-suave); text-decoration: none; }
+.links-texto .caixa p + p { margin-top: .5em; }
+.cartoes ol.conferir ul.links-ficha { margin: .4em 0 .2em; }
+/* convite em caixa de mensagem: abre o e-mail de quem lê; nada é enviado nem guardado pelo site */
+.cartoes .duvida label { display: block; font-weight: 600; margin: .6em 0 .3em; }
+.cartoes .duvida textarea { width: 100%; box-sizing: border-box; min-height: 7.5em; padding: 10px 12px; font: inherit; color: var(--tinta);
+  background: var(--papel, transparent); border: 1px solid var(--linha); border-radius: 8px; resize: vertical; }
+.cartoes .duvida textarea:focus { outline: 2px solid var(--selo); outline-offset: 1px; }
+.cartoes .duvida .botoes { margin-top: .6em; }
